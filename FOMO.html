@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>📱 ДЗ: FOMO и соцсети | интерактив</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f5f0ff 0%, #e0d4f0 100%);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 32px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .homework-card {
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 56px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 28px 28px 24px;
+            color: white;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #c8b3e2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            opacity: 0.85;
+            font-size: 0.95rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e94560;
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        .tasks-container {
+            padding: 28px 26px 36px;
+        }
+
+        .task {
+            background: #fefcf7;
+            border-radius: 32px;
+            margin-bottom: 32px;
+            padding: 20px 24px;
+            border: 1px solid #f0e9db;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.03);
+        }
+
+        .task h3 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task-desc {
+            color: #475569;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+            border-left: 3px solid #e94560;
+            padding-left: 12px;
+            margin-top: 6px;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin: 12px 0 10px 0;
+            color: #0f172a;
+            background: #f1f5f9;
+            padding: 12px 16px;
+            border-radius: 24px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 18px;
+            font-size: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 60px;
+            font-family: monospace;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        input:focus {
+            border-color: #e94560;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.2);
+        }
+
+        .check-btn {
+            background: #1e1e2f;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            margin-top: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+            width: auto;
+            display: inline-block;
+        }
+
+        .check-btn:hover {
+            background: #e94560;
+            transform: scale(0.97);
+        }
+
+        .feedback {
+            margin-top: 14px;
+            padding: 12px 16px;
+            border-radius: 28px;
+            font-size: 0.9rem;
+            transition: 0.1s;
+            background: #f8fafc;
+        }
+
+        .feedback.correct {
+            background: #dcfce7;
+            color: #166534;
+            border-left: 5px solid #22c55e;
+        }
+
+        .feedback.wrong {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 5px solid #ef4444;
+        }
+
+        hr {
+            margin: 20px 0 8px;
+            border: none;
+            height: 1px;
+            background: #e9e5f0;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6a6680;
+            margin-top: 10px;
+            padding-bottom: 20px;
+        }
+
+        button {
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+<div class="homework-card">
+    <div class="header">
+        <h1>📱 ДЗ: FOMO + соцсети</h1>
+        <p>лексика, времена и ситуации · интерактивная проверка</p>
+        <div class="badge">✨ напиши ответ → нажми «Проверить»</div>
+    </div>
+
+    <div class="tasks-container">
+        <!-- ЗАДАНИЕ 1 — ЛЕКСИКА: вставить слово из списка -->
+        <div class="task" id="task1">
+            <h3>📝 Задание 1. Вставь подходящую фразу</h3>
+            <div class="task-desc">Выбери и напиши: <strong>FOMO / feel left out / it's not that deep / in my own lane / don't feed the trolls</strong></div>
+            <div class="question-text">✦ «When my friends post stories from a party without me, I get serious __________.»</div>
+            <input type="text" id="ans1" placeholder="Напиши слово или фразу...">
+            <button class="check-btn" onclick="checkTask1()">Проверить →</button>
+            <div id="fb1" class="feedback"></div>
+        </div>
+
+        <!-- ЗАДАНИЕ 2 — ГРАММАТИКА (Present Perfect vs Past Simple) + лексика -->
+        <div class="task" id="task2">
+            <h3>🎯 Задание 2. Выбери правильную форму глагола (Present Perfect / Past Simple)</h3>
+            <div class="task-desc">Впиши глагол в нужной форме. Подсказка: если есть «this week / ever / already» → Present Perfect, если «yesterday / last week» → Past Simple.</div>
+            <div class="question-text">✦ «I (feel) __________ FOMO last weekend when I saw their stories. So silly!»</div>
+            <input type="text" id="ans2" placeholder="felt / have felt ?">
+            <button class="check-btn" onclick="checkTask2()">Проверить →</button>
+            <div id="fb2" class="feedback"></div>
+        </div>
+
+        <!-- ЗАДАНИЕ 3 — сложный выбор времён (Present Perfect / Past Simple / Present Simple) -->
+        <div class="task" id="task3">
+            <h3>⏳ Задание 3. Время и контекст</h3>
+            <div class="task-desc">Вставь глагол <strong>compare</strong> в правильной форме. Обрати внимание на сигналы времени.</div>
+            <div class="question-text">✦ «Right now, I (not / compare) __________ myself to others. I'm staying in my own lane.»</div>
+            <input type="text" id="ans3" placeholder="Например: don't compare / am not comparing / didn't compare">
+            <button class="check-btn" onclick="checkTask3()">Проверить →</button>
+            <div id="fb3" class="feedback"></div>
+        </div>
+
+        <hr>
+        <div class="footer-note">
+            💡 Если ответ красный — покажется правильный вариант.<br>
+            📱 Можно переделать столько раз, сколько нужно!
+        </div>
+    </div>
+</div>
+
+<script>
+    // ЗАДАНИЕ 1 (лексика: FOMO)
+    function checkTask1() {
+        const userAnswer = document.getElementById('ans1').value.trim().toLowerCase();
+        const correct = "fomo";
+        const fbDiv = document.getElementById('fb1');
+        if (userAnswer === correct) {
+            fbDiv.innerHTML = '✅ Верно! «FOMO» — fear of missing out, именно то чувство, когда боишься что-то пропустить.';
+            fbDiv.className = 'feedback correct';
+        } else {
+            fbDiv.innerHTML = `❌ Не совсем. Правильно: <strong>FOMO</strong> (Fear Of Missing Out). Пример: I get serious FOMO when I see parties online.`;
+            fbDiv.className = 'feedback wrong';
+        }
+    }
+
+    // ЗАДАНИЕ 2 (Past Simple: last weekend -> felt)
+    function checkTask2() {
+        const userAnswer = document.getElementById('ans2').value.trim().toLowerCase();
+        const correct = "felt";
+        const fbDiv = document.getElementById('fb2');
+        if (userAnswer === correct) {
+            fbDiv.innerHTML = '✅ Отлично! «last weekend» указывает на завершённое прошлое → Past Simple: felt.';
+            fbDiv.className = 'feedback correct';
+        } else {
+            fbDiv.innerHTML = `❌ Ошибка. Здесь нужно Past Simple: <strong>felt</strong> (I felt FOMO last weekend). «have felt» было бы для незаконченного периода (this week / recently).`;
+            fbDiv.className = 'feedback wrong';
+        }
+    }
+
+    // ЗАДАНИЕ 3 (Present Continuous: right now / am not comparing)
+    function checkTask3() {
+        const userAnswer = document.getElementById('ans3').value.trim().toLowerCase();
+        const correct1 = "am not comparing";
+        const correct2 = "'m not comparing";
+        const correct3 = "am not compare";
+        const fbDiv = document.getElementById('fb3');
+
+        // нормализуем пробелы и кавычки
+        const normalized = userAnswer.replace(/['’]/g, "'").replace(/\s+/g, ' ').trim();
+        if (normalized === correct1 || normalized === correct2 || normalized === correct3 || normalized === "am not comparing myself") {
+            fbDiv.innerHTML = '✅ Превосходно! «Right now» → Present Continuous. Ты строишь предложение верно: I am not comparing myself to others.';
+            fbDiv.className = 'feedback correct';
+        } else {
+            fbDiv.innerHTML = `❌ Нужно использовать Present Continuous (действие происходит прямо сейчас). Правильный ответ: <strong>am not comparing</strong>. Целиком: I am not comparing myself to others right now.`;
+            fbDiv.className = 'feedback wrong';
+        }
+    }
+</script>
+</body>
+</html>
